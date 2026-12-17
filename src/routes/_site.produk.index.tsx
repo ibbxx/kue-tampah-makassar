@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { supabase, type Product, type Category } from "@/lib/supabase";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -30,6 +30,25 @@ function ProductsPage() {
   const { q, kategori } = Route.useSearch();
   const navigate = useNavigate();
   const [query, setQuery] = useState(q ?? "");
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const selectCategory = (slug?: string) => {
+    navigate({
+      to: "/produk",
+      search: {
+        q: query || undefined,
+        kategori: slug,
+      },
+      replace: true,
+    });
+
+    if (typeof window !== "undefined" && resultsRef.current) {
+      const top = resultsRef.current.getBoundingClientRect().top + window.scrollY - 128;
+      if (window.scrollY > top) {
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+  };
 
   const { data: products } = useQuery({
     queryKey: ["products", "all"],
@@ -66,15 +85,15 @@ function ProductsPage() {
   }, [products, categories, query, kategori]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-32 pb-12 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 md:px-8 md:pt-32">
       <div className="text-center">
-        <h1 className="font-display text-4xl font-bold text-primary">Produk Kami</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">Produk Kami</h1>
+        <p className="mt-2 text-sm text-muted-foreground md:text-base">
           Temukan aneka kue tampah terbaik untuk setiap momen spesial Anda.
         </p>
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="mt-6 grid gap-3 md:mt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-4">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -89,7 +108,7 @@ function ProductsPage() {
           }}
           className="group relative w-full md:max-w-md"
         >
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-primary" />
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-primary" />
           <input
             value={query}
             onChange={(e) => {
@@ -105,65 +124,48 @@ function ProductsPage() {
               });
             }}
             placeholder="Cari kue tampah..."
-            className="peer h-11 w-full rounded-full border border-border bg-background pl-10 pr-4 text-sm outline-none transition-all duration-300 focus:border-primary focus:shadow-[0_0_15px_rgba(var(--primary),0.2)] focus:ring-2 focus:ring-primary/20"
+            className="peer h-10 w-full rounded-full border border-border bg-background pl-10 pr-4 text-sm outline-none transition-all duration-300 focus:border-primary focus:shadow-[0_0_15px_rgba(var(--primary),0.2)] focus:ring-2 focus:ring-primary/20 md:h-11"
           />
         </form>
 
-        <div className="flex flex-wrap gap-2">
-          <FilterPill
-            active={!kategori}
-            onClick={() =>
-              navigate({
-                to: "/produk",
-                search: {
-                  q: query || undefined,
-                  kategori: undefined,
-                },
-                replace: true,
-              })
-            }
-          >
-            Semua
-          </FilterPill>
-          {(categories ?? []).map((c) => (
-            <FilterPill
-              key={c.id}
-              active={kategori === c.slug}
-              onClick={() =>
-                navigate({
-                  to: "/produk",
-                  search: {
-                    q: query || undefined,
-                    kategori: c.slug,
-                  },
-                  replace: true,
-                })
-              }
-            >
-              {c.name}
+        <div className="sticky top-16 z-30 -mx-4 border-b border-border/40 bg-background/95 px-4 py-2 backdrop-blur-md md:static md:z-auto md:mx-0 md:border-b-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:py-0">
+            <FilterPill active={!kategori} onClick={() => selectCategory(undefined)}>
+              Semua
             </FilterPill>
-          ))}
-        </div>
-      </div>
-
-      {filtered.length > 0 ? (
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {filtered.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      ) : (
-        <div className="mt-12 rounded-2xl border border-dashed border-border bg-card p-12 text-center text-muted-foreground">
-          {products && products.length > 0
-            ? "Tidak ada produk yang cocok dengan pencarian Anda."
-            : "Belum ada produk. Admin sedang menyiapkan menu terbaik."}
-          <div className="mt-4">
-            <Link to="/" className="text-sm font-semibold text-primary hover:underline">
-              ← Kembali ke beranda
-            </Link>
+            {(categories ?? []).map((c) => (
+              <FilterPill
+                key={c.id}
+                active={kategori === c.slug}
+                onClick={() => selectCategory(c.slug)}
+              >
+                {c.name}
+              </FilterPill>
+            ))}
           </div>
         </div>
-      )}
+
+        <div ref={resultsRef} className="md:col-span-2">
+          {filtered.length > 0 ? (
+            <div className="mt-2 grid grid-cols-2 gap-3.5 sm:gap-4 md:mt-6 md:grid-cols-4">
+              {filtered.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-4 rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground md:mt-8 md:p-12">
+              {products && products.length > 0
+                ? "Tidak ada produk yang cocok dengan pencarian Anda."
+                : "Belum ada produk. Admin sedang menyiapkan menu terbaik."}
+              <div className="mt-4">
+                <Link to="/" className="text-sm font-semibold text-primary hover:underline">
+                  ← Kembali ke beranda
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -181,10 +183,10 @@ function FilterPill({
     <button
       type="button"
       onClick={onClick}
-      className={`relative overflow-hidden rounded-full border px-5 py-2 text-sm font-medium transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md active:translate-y-0 active:scale-95 ${
+      className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ease-out active:scale-95 md:px-5 md:py-2 md:text-sm md:hover:-translate-y-0.5 md:hover:shadow-md ${
         active
-          ? "border-primary bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/30 ring-offset-1 ring-offset-background"
-          : "border-border bg-background text-foreground/70 hover:border-primary/50 hover:text-foreground"
+          ? "border-primary bg-primary text-primary-foreground shadow-sm"
+          : "border-border bg-background text-foreground/75 hover:border-primary/50 hover:text-foreground"
       }`}
     >
       <span className="relative z-10 pointer-events-none">{children}</span>

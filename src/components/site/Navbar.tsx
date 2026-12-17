@@ -11,7 +11,6 @@ const links = [
   { to: "/tentang", label: "Tentang Kami" },
   { to: "/artikel", label: "Blog" },
   { to: "/kontak", label: "Kontak" },
-  { to: "/lacak", label: "Lacak Pesanan" },
 ] as const;
 
 export function Navbar() {

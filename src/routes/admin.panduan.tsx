@@ -57,11 +57,11 @@ const sections = [
     ],
   },
   {
-    title: "8. Order Masuk",
+    title: "8. Pemesanan via WhatsApp",
     body: [
-      "Setiap checkout dari pelanggan akan tersimpan di sini dengan status 'pending'.",
-      "Update status pesanan: pending → diproses → selesai (atau batal).",
-      "Pelanggan juga otomatis diarahkan ke WhatsApp toko untuk konfirmasi.",
+      "Pelanggan memilih produk ke dalam keranjang lalu mengisi nama, nomor HP/WA, dan catatan pesanan.",
+      "Saat tombol 'Pesan via WhatsApp' diklik, rincian produk dan data pemesan otomatis dikirim ke WhatsApp toko.",
+      "Konfirmasi ketersediaan, metode pengiriman, dan pembayaran dibahas langsung melalui chat WhatsApp.",
     ],
   },
   {
