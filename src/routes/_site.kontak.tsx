@@ -53,10 +53,10 @@ function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-32 pb-12 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 md:px-8 md:pt-32">
       <div className="text-center">
-        <h1 className="font-display text-4xl font-bold text-primary">Hubungi Kami</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="font-display text-3xl font-bold text-primary md:text-5xl">Hubungi Kami</h1>
+        <p className="mx-auto mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground md:text-base">
           Kami siap membantu kebutuhan kue tampah terbaik untuk Anda.
         </p>
       </div>
@@ -176,7 +176,7 @@ function ContactPage() {
         </div>
 
         <form onSubmit={submit} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <h2 className="font-display text-xl font-bold">Kirim Pesan</h2>
+          <h2 className="font-display text-2xl font-bold">Kirim Pesan</h2>
           <div className="mt-5 space-y-4">
             <Field
               label="Nama Lengkap"
@@ -232,8 +232,8 @@ function ContactCard({
         <Icon className="h-5 w-5" />
       </div>
       <div>
-        <div className="font-semibold text-foreground">{title}</div>
-        <div className="mt-1 text-sm text-muted-foreground">{text}</div>
+        <div className="font-sans text-sm font-semibold text-foreground">{title}</div>
+        <div className="mt-0.5 text-sm text-muted-foreground">{text}</div>
       </div>
     </div>
   );

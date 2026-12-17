@@ -1,11 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { Search, ArrowLeft } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { supabase, type Product, type Category } from "@/lib/supabase";
 import { ProductCard } from "@/components/site/ProductCard";
-import { Reveal } from "@/components/ui/reveal";
 import { SITE_CONFIG } from "@/lib/constants";
 import { seoMeta } from "@/lib/seo";
 
@@ -88,8 +87,8 @@ function ProductsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 md:px-8 md:pt-32">
       <div className="text-center">
-        <h1 className="font-display text-3xl font-bold text-primary md:text-4xl">Produk Kami</h1>
-        <p className="mt-2 text-sm text-muted-foreground md:text-base">
+        <h1 className="font-display text-3xl font-bold text-primary md:text-5xl">Produk Kami</h1>
+        <p className="mx-auto mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground md:text-base">
           Temukan aneka kue tampah terbaik untuk setiap momen spesial Anda.
         </p>
       </div>
@@ -147,12 +146,24 @@ function ProductsPage() {
         </div>
 
         <div ref={resultsRef} className="md:col-span-2">
+          {products && (
+            <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
+              <span>Menampilkan {filtered.length} menu</span>
+              {kategori && (
+                <button
+                  type="button"
+                  onClick={() => selectCategory(undefined)}
+                  className="font-medium text-primary hover:underline"
+                >
+                  Reset kategori
+                </button>
+              )}
+            </div>
+          )}
           {filtered.length > 0 ? (
-            <div className="mt-2 grid grid-cols-2 gap-3.5 sm:gap-4 md:mt-6 md:grid-cols-4">
-              {filtered.map((p, idx) => (
-                <Reveal key={p.id} index={idx}>
-                  <ProductCard product={p} />
-                </Reveal>
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-4 md:gap-5">
+              {filtered.map((p) => (
+                <ProductCard key={p.id} product={p} />
               ))}
             </div>
           ) : (
@@ -161,8 +172,12 @@ function ProductsPage() {
                 ? "Tidak ada produk yang cocok dengan pencarian Anda."
                 : "Belum ada produk. Admin sedang menyiapkan menu terbaik."}
               <div className="mt-4">
-                <Link to="/" className="text-sm font-semibold text-primary hover:underline">
-                  ← Kembali ke beranda
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Kembali ke beranda
                 </Link>
               </div>
             </div>

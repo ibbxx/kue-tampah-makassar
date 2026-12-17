@@ -143,12 +143,15 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   h1,
   h2,
   h3,
   .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.015em;
   }
 }
 
@@ -261,31 +264,10 @@
   }
 }
 
-.kt-reveal {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity var(--duration-reveal) var(--ease-out-expo),
-    transform var(--duration-reveal) var(--ease-out-expo);
-  transition-delay: calc(min(var(--stagger-i, 0), 7) * 45ms);
-  will-change: opacity, transform;
-}
-
-.kt-reveal[data-visible="true"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  will-change: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,
   .animate-badge-pop {
     animation: none !important;
-  }
-  .kt-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
   .press-btn,
   .press-icon,
@@ -296,14 +278,5 @@
   .press-icon:active:not(:disabled),
   .press-card:active {
     transform: none !important;
-  }
-}
-
-/* Without JavaScript the IntersectionObserver in <Reveal> never runs, so keep content visible. */
-@media (scripting: none) {
-  .kt-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }

@@ -139,9 +139,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="id">
       <head>
         <HeadContent />
-        <noscript>
-          <style>{`.kt-reveal{opacity:1 !important;transform:none !important;transition:none !important}`}</style>
-        </noscript>
       </head>
       <body>
         {children}

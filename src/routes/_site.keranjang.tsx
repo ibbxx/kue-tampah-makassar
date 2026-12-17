@@ -175,7 +175,7 @@ function CartPage() {
                   <span className="mr-2 truncate text-muted-foreground">
                     {i.name} <span className="text-xs">x{i.qty}</span>
                   </span>
-                  <span className="whitespace-nowrap font-medium">
+                  <span className="whitespace-nowrap font-medium tabular-nums">
                     {formatRupiah(i.price * i.qty)}
                   </span>
                 </div>
@@ -185,7 +185,7 @@ function CartPage() {
             <div className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
               <div className="flex justify-between text-lg font-bold">
                 <span>Estimasi Total</span>
-                <span className="text-primary">{formatRupiah(total)}</span>
+                <span className="tabular-nums text-primary">{formatRupiah(total)}</span>
               </div>
               <p className="text-xs text-muted-foreground">
                 Detail pengiriman dan pembayaran akan dibahas langsung dengan admin melalui
@@ -276,7 +276,7 @@ function CartStep({
         Keranjang Belanja ({items.length} item)
       </h1>
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-        <div className="hidden grid-cols-[1fr_120px_140px_120px_40px] items-center gap-4 border-b border-border px-5 py-3 text-xs font-semibold uppercase text-muted-foreground md:grid">
+        <div className="hidden grid-cols-[1fr_120px_140px_120px_40px] items-center gap-4 border-b border-border px-5 py-3 text-xs font-semibold text-muted-foreground md:grid">
           <span>Produk</span>
           <span>Harga</span>
           <span>Jumlah</span>
@@ -295,13 +295,15 @@ function CartStep({
                 )}
               </div>
               <div>
-                <div className="font-semibold">{i.name}</div>
-                <div className="text-xs text-muted-foreground md:hidden">
+                <div className="font-sans text-sm font-semibold leading-snug md:text-base">
+                  {i.name}
+                </div>
+                <div className="text-xs tabular-nums text-muted-foreground md:hidden">
                   {formatRupiah(i.price)}
                 </div>
               </div>
             </div>
-            <div className="hidden text-sm md:block">{formatRupiah(i.price)}</div>
+            <div className="hidden text-sm tabular-nums md:block">{formatRupiah(i.price)}</div>
             <div className="flex w-fit items-center gap-1 rounded-full border border-border px-1 py-1">
               <button
                 type="button"
@@ -311,7 +313,9 @@ function CartStep({
               >
                 <Minus className="h-3 w-3" />
               </button>
-              <span className="min-w-[2ch] text-center text-sm font-semibold">{i.qty}</span>
+              <span className="min-w-[2ch] text-center text-sm font-semibold tabular-nums">
+                {i.qty}
+              </span>
               <button
                 type="button"
                 onClick={() => setQty(i.productId, i.qty + 1)}
@@ -321,7 +325,7 @@ function CartStep({
                 <Plus className="h-3 w-3" />
               </button>
             </div>
-            <div className="text-sm font-semibold text-primary">
+            <div className="text-sm font-semibold tabular-nums text-primary">
               {formatRupiah(i.price * i.qty)}
             </div>
             <button

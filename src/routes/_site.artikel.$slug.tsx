@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronRight, ArrowLeft } from "lucide-react";
 import { supabase, type Article } from "@/lib/supabase";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { seoMeta, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
@@ -54,15 +54,19 @@ function ArticleDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 pt-32 pb-20 text-center">
         <h1 className="font-display text-3xl">Artikel tidak ditemukan</h1>
-        <Link to="/artikel" className="mt-4 inline-block text-primary hover:underline">
-          ← Kembali
+        <Link
+          to="/artikel"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali ke artikel
         </Link>
       </div>
     );
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-4 pt-32 pb-12 md:px-8">
+    <article className="mx-auto max-w-[68ch] px-4 pt-28 pb-14 md:px-8 md:pt-32">
       {/* Article JSON-LD */}
       <script
         type="application/ld+json"
@@ -92,7 +96,7 @@ function ArticleDetail() {
         <span className="line-clamp-1 text-foreground">{article.title}</span>
       </nav>
 
-      <h1 className="mt-6 font-display text-4xl font-bold text-foreground md:text-5xl">
+      <h1 className="mt-6 font-display text-3xl font-bold leading-[1.12] text-foreground md:text-5xl">
         {article.title}
       </h1>
       <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
@@ -105,14 +109,18 @@ function ArticleDetail() {
       </div>
 
       {article.cover_url && (
-        <div className="mt-6 overflow-hidden rounded-2xl">
+        <div className="mt-7 overflow-hidden rounded-2xl border border-border">
           <LazyImage src={article.cover_url} alt={article.title} className="w-full object-cover" />
         </div>
       )}
 
-      {article.excerpt && <p className="mt-6 text-lg text-muted-foreground">{article.excerpt}</p>}
+      {article.excerpt && (
+        <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
+          {article.excerpt}
+        </p>
+      )}
       <div
-        className="prose prose-neutral mt-6 max-w-none text-foreground/85"
+        className="prose prose-neutral mt-6 max-w-none text-foreground/85 prose-headings:font-display prose-p:leading-[1.75] prose-li:leading-[1.7]"
         dangerouslySetInnerHTML={{ __html: article.content ?? "" }}
       />
     </article>
