@@ -25,17 +25,17 @@ export function Footer() {
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noopener"
-              className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_15px_rgba(var(--primary),0.5)]"
+              className="press-icon group flex h-10 w-10 items-center justify-center rounded-full bg-white/5 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_15px_rgba(var(--primary),0.5)]"
             >
-              <MessageCircle className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+              <MessageCircle className="h-5 w-5 transition-transform duration-200 ease-out-smooth group-hover:scale-110" />
             </a>
             <a
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener"
-              className="group flex h-10 w-10 items-center justify-center rounded-full bg-white/5 transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_15px_rgba(var(--primary),0.5)]"
+              className="press-icon group flex h-10 w-10 items-center justify-center rounded-full bg-white/5 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_15px_rgba(var(--primary),0.5)]"
             >
-              <Instagram className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+              <Instagram className="h-5 w-5 transition-transform duration-200 ease-out-smooth group-hover:scale-110" />
             </a>
           </div>
         </div>
@@ -56,8 +56,8 @@ export function Footer() {
                   to={link.to}
                   className="group flex items-center text-zinc-400 transition-colors hover:text-primary"
                 >
-                  <ArrowRight className="mr-2 h-3 w-3 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  <ArrowRight className="mr-2 h-3 w-3 origin-left -translate-x-2 opacity-0 transition-all duration-200 ease-out-smooth group-hover:translate-x-0 group-hover:opacity-100" />
+                  <span className="transition-transform duration-200 ease-out-smooth group-hover:translate-x-1">
                     {link.label}
                   </span>
                 </Link>

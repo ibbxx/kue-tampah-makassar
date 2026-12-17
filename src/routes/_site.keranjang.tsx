@@ -94,7 +94,7 @@ function CartPage() {
         <p className="mt-2 text-muted-foreground">Yuk pilih kue tampah favorit Anda.</p>
         <Link
           to="/produk"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:opacity-90"
+          className="press-btn mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-90"
         >
           Lihat Produk
           <ChevronRight className="h-4 w-4" />
@@ -116,14 +116,14 @@ function CartPage() {
               <div key={label} className="flex items-center">
                 {i > 0 && (
                   <div
-                    className={`h-0.5 w-12 transition-colors duration-300 sm:w-20 ${
+                    className={`h-0.5 w-12 origin-left transition-colors duration-300 ease-out-expo sm:w-20 ${
                       isDone ? "bg-primary" : "bg-border"
                     }`}
                   />
                 )}
                 <div className="flex flex-col items-center gap-1.5">
                   <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-all duration-300 ${
+                    className={`flex h-10 w-10 origin-center items-center justify-center rounded-full text-sm font-bold transition-all duration-300 ease-spring-press ${
                       isCurrent
                         ? "scale-110 bg-primary text-primary-foreground shadow-lg shadow-primary/30"
                         : isDone
@@ -153,7 +153,10 @@ function CartPage() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         {/* Main Content */}
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-400">
+        <div
+          key={step}
+          className="animate-in fade-in slide-in-from-bottom-3 duration-300 ease-out-expo"
+        >
           {step === 1 ? (
             <CartStep items={items} setQty={setQty} remove={remove} />
           ) : (
@@ -197,7 +200,7 @@ function CartPage() {
               <button
                 type="button"
                 onClick={goBack}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-border py-3 font-semibold text-foreground transition-colors hover:bg-muted"
+                className="press-btn flex flex-1 items-center justify-center gap-2 rounded-full border border-border py-3 font-semibold text-foreground hover:bg-muted"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Kembali
@@ -207,7 +210,7 @@ function CartPage() {
               <button
                 type="button"
                 onClick={goNext}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:opacity-90"
+                className="press-btn flex flex-1 items-center justify-center gap-2 rounded-full bg-primary py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-90"
               >
                 Lanjutkan
                 <ChevronRight className="h-4 w-4" />
@@ -216,7 +219,7 @@ function CartPage() {
               <button
                 type="button"
                 onClick={handleSendWhatsApp}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 font-semibold text-white shadow-lg shadow-[#25D366]/25 transition-all hover:bg-[#20b858]"
+                className="press-btn flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 font-semibold text-white shadow-lg shadow-[#25D366]/25 hover:bg-[#20b858]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Pesan via WhatsApp
@@ -225,7 +228,7 @@ function CartPage() {
           </div>
 
           {step === 2 && waUrl && (
-            <div className="space-y-3 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 p-4 text-sm">
+            <div className="animate-in fade-in slide-in-from-bottom-2 space-y-3 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 p-4 text-sm duration-250 ease-out-expo">
               <p className="font-medium text-foreground">Pesanan sudah diteruskan ke WhatsApp.</p>
               <p className="text-xs text-muted-foreground">
                 Jika jendela WhatsApp tidak terbuka otomatis, klik tautan di bawah. Setelah pesan
@@ -236,7 +239,7 @@ function CartPage() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#20b858]"
+                  className="press-btn inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-white hover:bg-[#20b858]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Buka WhatsApp
@@ -244,7 +247,7 @@ function CartPage() {
                 <button
                   type="button"
                   onClick={handleClearAfterOrder}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground transition hover:bg-muted"
+                  className="press-btn inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                 >
                   Kosongkan Keranjang
                 </button>
@@ -303,7 +306,7 @@ function CartStep({
               <button
                 type="button"
                 onClick={() => setQty(i.productId, i.qty - 1)}
-                className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-muted"
+                className="press-icon flex h-7 w-7 items-center justify-center rounded-full hover:bg-muted"
                 aria-label="Kurangi jumlah"
               >
                 <Minus className="h-3 w-3" />
@@ -312,7 +315,7 @@ function CartStep({
               <button
                 type="button"
                 onClick={() => setQty(i.productId, i.qty + 1)}
-                className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-muted"
+                className="press-icon flex h-7 w-7 items-center justify-center rounded-full hover:bg-muted"
                 aria-label="Tambah jumlah"
               >
                 <Plus className="h-3 w-3" />
@@ -324,7 +327,7 @@ function CartStep({
             <button
               type="button"
               onClick={() => remove(i.productId)}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+              className="press-icon flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
               aria-label="Hapus produk"
             >
               <Trash2 className="h-4 w-4" />

@@ -83,7 +83,7 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedBranch("ratulangi")}
-                  className={`text-left block w-full rounded-2xl border p-4 transition-all duration-200 hover:shadow-sm focus:outline-none ${
+                  className={`press-card text-left block w-full rounded-2xl border p-4 hover:shadow-sm focus:outline-none ${
                     selectedBranch === "ratulangi"
                       ? "border-primary bg-primary/5 ring-1 ring-primary"
                       : "border-border bg-card hover:border-primary/40"
@@ -124,7 +124,7 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedBranch("perintis")}
-                  className={`text-left block w-full rounded-2xl border p-4 transition-all duration-200 hover:shadow-sm focus:outline-none ${
+                  className={`press-card text-left block w-full rounded-2xl border p-4 hover:shadow-sm focus:outline-none ${
                     selectedBranch === "perintis"
                       ? "border-primary bg-primary/5 ring-1 ring-primary"
                       : "border-border bg-card hover:border-primary/40"
@@ -197,7 +197,7 @@ function ContactPage() {
           </div>
           <button
             disabled={submitting}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 font-semibold text-primary-foreground transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+            className="press-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 font-semibold text-primary-foreground hover:opacity-90 hover:shadow-md disabled:pointer-events-none disabled:opacity-50"
           >
             <Send className="h-4 w-4" /> {submitting ? "Mengirim..." : "Kirim Pesan"}
           </button>
@@ -205,7 +205,7 @@ function ContactPage() {
             href={SOCIAL_LINKS.whatsapp}
             target="_blank"
             rel="noopener"
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent py-3 font-semibold text-accent transition-all duration-200 hover:bg-accent hover:text-accent-foreground hover:shadow-md active:scale-[0.98]"
+            className="press-btn mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent py-3 font-semibold text-accent hover:bg-accent hover:text-accent-foreground hover:shadow-md"
           >
             <MessageCircle className="h-4 w-4" /> Chat WhatsApp Langsung
           </a>

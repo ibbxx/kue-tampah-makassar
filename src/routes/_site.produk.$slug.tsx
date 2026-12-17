@@ -153,9 +153,10 @@ function ProductDetail() {
             <div className="aspect-square">
               {images.length > 0 ? (
                 <LazyImage
+                  key={activeImage}
                   src={images[activeImage]}
                   alt={product.name}
-                  className="h-full w-full object-cover transition-all"
+                  className="animate-in fade-in h-full w-full object-cover duration-300 ease-out-smooth"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-muted-foreground">
@@ -170,7 +171,7 @@ function ProductDetail() {
                 <button
                   key={i}
                   onClick={() => setActiveImage(i)}
-                  className={`relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+                  className={`press-icon relative h-20 w-20 flex-shrink-0 origin-center overflow-hidden rounded-lg border-2 ${
                     activeImage === i
                       ? "border-primary shadow-sm"
                       : "border-transparent opacity-70 hover:opacity-100"
@@ -218,14 +219,14 @@ function ProductDetail() {
             <div className="flex items-center gap-2 rounded-full border border-border">
               <button
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                className="press-icon flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
               >
                 <Minus className="h-4 w-4" />
               </button>
               <span className="min-w-[2ch] text-center font-semibold">{qty}</span>
               <button
                 onClick={() => setQty((q) => q + 1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                className="press-icon flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
               >
                 <Plus className="h-4 w-4" />
               </button>
@@ -236,13 +237,13 @@ function ProductDetail() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <button
               onClick={handleAdd}
-              className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground hover:opacity-90"
+              className="press-btn flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground hover:opacity-90"
             >
               <ShoppingCart className="h-4 w-4" /> Tambah ke Keranjang
             </button>
             <button
               onClick={handleBuy}
-              className="rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+              className="press-btn rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
             >
               Beli Sekarang
             </button>

@@ -4,6 +4,7 @@ import { CalendarDays, ImageOff } from "lucide-react";
 import { supabase, type Article } from "@/lib/supabase";
 import { SITE_CONFIG } from "@/lib/constants";
 import { LazyImage } from "@/components/ui/lazy-image";
+import { Reveal } from "@/components/ui/reveal";
 import { seoMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/artikel/")({
@@ -40,43 +41,44 @@ function ArticlesPage() {
 
       {articles && articles.length > 0 ? (
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {articles.map((a) => (
-            <Link
-              key={a.id}
-              to="/artikel/$slug"
-              params={{ slug: a.slug }}
-              aria-label={`Buka artikel ${a.title}`}
-              className="group cursor-pointer overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="aspect-video overflow-hidden bg-muted">
-                {a.cover_url ? (
-                  <LazyImage
-                    src={a.cover_url}
-                    alt={a.title}
-                    draggable={false}
-                    className="pointer-events-none h-full w-full select-none object-cover transition group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-muted-foreground">
-                    <ImageOff className="h-10 w-10" />
-                  </div>
-                )}
-              </div>
-              <div className="p-5">
-                <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <CalendarDays className="h-3 w-3" />
-                  {new Date(a.created_at).toLocaleDateString("id-ID", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
+          {articles.map((a, idx) => (
+            <Reveal key={a.id} index={idx}>
+              <Link
+                to="/artikel/$slug"
+                params={{ slug: a.slug }}
+                aria-label={`Buka artikel ${a.title}`}
+                className="press-card group block h-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="aspect-video overflow-hidden bg-muted">
+                  {a.cover_url ? (
+                    <LazyImage
+                      src={a.cover_url}
+                      alt={a.title}
+                      draggable={false}
+                      className="pointer-events-none h-full w-full origin-center select-none object-cover transition-transform duration-500 ease-out-smooth group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-muted-foreground">
+                      <ImageOff className="h-10 w-10" />
+                    </div>
+                  )}
                 </div>
-                <h3 className="mt-2 font-display text-lg font-bold text-foreground group-hover:text-primary">
-                  {a.title}
-                </h3>
-                <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{a.excerpt}</p>
-              </div>
-            </Link>
+                <div className="p-5">
+                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <CalendarDays className="h-3 w-3" />
+                    {new Date(a.created_at).toLocaleDateString("id-ID", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-foreground transition-colors duration-200 group-hover:text-primary">
+                    {a.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{a.excerpt}</p>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       ) : (

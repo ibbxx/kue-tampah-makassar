@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { supabase, type Product, type Category } from "@/lib/supabase";
 import { ProductCard } from "@/components/site/ProductCard";
+import { Reveal } from "@/components/ui/reveal";
 import { SITE_CONFIG } from "@/lib/constants";
 import { seoMeta } from "@/lib/seo";
 
@@ -148,8 +149,10 @@ function ProductsPage() {
         <div ref={resultsRef} className="md:col-span-2">
           {filtered.length > 0 ? (
             <div className="mt-2 grid grid-cols-2 gap-3.5 sm:gap-4 md:mt-6 md:grid-cols-4">
-              {filtered.map((p) => (
-                <ProductCard key={p.id} product={p} />
+              {filtered.map((p, idx) => (
+                <Reveal key={p.id} index={idx}>
+                  <ProductCard product={p} />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -183,7 +186,7 @@ function FilterPill({
     <button
       type="button"
       onClick={onClick}
-      className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ease-out active:scale-95 md:px-5 md:py-2 md:text-sm md:hover:-translate-y-0.5 md:hover:shadow-md ${
+      className={`press-btn relative shrink-0 overflow-hidden whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium md:px-5 md:py-2 md:text-sm md:hover:-translate-y-0.5 md:hover:shadow-md ${
         active
           ? "border-primary bg-primary text-primary-foreground shadow-sm"
           : "border-border bg-background text-foreground/75 hover:border-primary/50 hover:text-foreground"

@@ -15,6 +15,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { useState, useEffect } from "react";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import { LazyImage } from "@/components/ui/lazy-image";
+import { Reveal } from "@/components/ui/reveal";
 import { seoMeta, localBusinessJsonLd, webSiteJsonLd, faqJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/")({
@@ -164,7 +165,7 @@ function HomePage() {
                 key={i}
                 src={img}
                 alt={`${hero.image_alt} ${i + 1}`}
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === currentHeroImage ? "opacity-100" : "opacity-0"}`}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out-soft ${i === currentHeroImage ? "opacity-100" : "opacity-0"}`}
               />
             ))
           ) : (
@@ -183,14 +184,14 @@ function HomePage() {
           <>
             <button
               onClick={prevSlide}
-              className="absolute left-4 z-20 flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-full bg-black/20 text-white/70 backdrop-blur-md transition-all hover:bg-black/40 hover:text-white"
+              className="press-icon absolute left-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-white/70 backdrop-blur-md hover:bg-black/40 hover:text-white md:h-14 md:w-14"
               aria-label="Previous Slide"
             >
               <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" />
             </button>
             <button
               onClick={nextSlide}
-              className="absolute right-4 z-20 flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-full bg-black/20 text-white/70 backdrop-blur-md transition-all hover:bg-black/40 hover:text-white"
+              className="press-icon absolute right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-white/70 backdrop-blur-md hover:bg-black/40 hover:text-white md:h-14 md:w-14"
               aria-label="Next Slide"
             >
               <ChevronRight className="h-6 w-6 md:h-8 md:w-8" />
@@ -202,7 +203,7 @@ function HomePage() {
                 <button
                   key={i}
                   onClick={() => setCurrentHeroImage(i)}
-                  className={`h-2 rounded-full transition-all ${i === currentHeroImage ? "w-8 bg-primary" : "w-2 bg-white/50 hover:bg-white/80"}`}
+                  className={`press-icon h-2 origin-center rounded-full transition-all duration-300 ease-out-expo ${i === currentHeroImage ? "w-8 bg-primary" : "w-2 bg-white/50 hover:bg-white/80"}`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
               ))}
@@ -213,16 +214,28 @@ function HomePage() {
         {/* Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-24 pb-12 md:px-8">
           <div className="max-w-2xl text-white">
-            <p className="font-display text-lg italic text-primary drop-shadow-md">
+            <p
+              style={{ animationDelay: "0ms" }}
+              className="animate-hero-enter font-display text-lg italic text-primary drop-shadow-md"
+            >
               {hero.eyebrow}
             </p>
-            <h1 className="mt-2 font-display text-5xl font-bold leading-[1.05] drop-shadow-lg md:text-7xl">
+            <h1
+              style={{ animationDelay: "80ms" }}
+              className="animate-hero-enter mt-2 font-display text-5xl font-bold leading-[1.05] drop-shadow-lg md:text-7xl"
+            >
               {hero.title} <br /> <span className="text-primary">{hero.highlight_text}</span>
             </h1>
-            <p className="mt-6 text-base text-zinc-200 drop-shadow-md md:text-xl">
+            <p
+              style={{ animationDelay: "160ms" }}
+              className="animate-hero-enter mt-6 text-base text-zinc-200 drop-shadow-md md:text-xl"
+            >
               {hero.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div
+              style={{ animationDelay: "240ms" }}
+              className="animate-hero-enter mt-8 flex flex-wrap gap-4"
+            >
               <HeroAction href={hero.primary_button_url} variant="primary">
                 {hero.primary_button_label} <ArrowRight className="h-4 w-4" />
               </HeroAction>
@@ -237,16 +250,18 @@ function HomePage() {
       {/* Feature strip */}
       <div className="border-b border-border bg-background/50 backdrop-blur-sm">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-2 md:grid-cols-4 md:px-8">
-          {features.map((f) => (
-            <div key={f.title} className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent shadow-sm">
-                <f.icon className="h-5 w-5" />
+          {features.map((f, idx) => (
+            <Reveal key={f.title} index={idx}>
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent shadow-sm">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="font-semibold text-foreground">{f.title}</div>
+                  <div className="text-xs text-muted-foreground">{f.desc}</div>
+                </div>
               </div>
-              <div>
-                <div className="font-semibold text-foreground">{f.title}</div>
-                <div className="text-xs text-muted-foreground">{f.desc}</div>
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -255,31 +270,32 @@ function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8">
         <h2 className="font-display text-2xl font-bold text-primary">Kategori Populer</h2>
         <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {(categories ?? []).slice(0, 4).map((c) => (
-            <Link
-              key={c.id}
-              to="/produk"
-              search={{ kategori: c.slug }}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="aspect-square overflow-hidden bg-gradient-to-br from-secondary to-muted relative">
-                {c.image_url ? (
-                  <LazyImage
-                    src={c.image_url}
-                    alt={c.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center font-display text-4xl text-primary/30">
-                    {c.name.charAt(0)}
-                  </div>
-                )}
-              </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-foreground">{c.name}</h3>
-                <p className="line-clamp-1 text-xs text-muted-foreground">{c.description}</p>
-              </div>
-            </Link>
+          {(categories ?? []).slice(0, 4).map((c, idx) => (
+            <Reveal key={c.id} index={idx}>
+              <Link
+                to="/produk"
+                search={{ kategori: c.slug }}
+                className="press-card group block h-full overflow-hidden rounded-2xl border border-border bg-card hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-secondary to-muted">
+                  {c.image_url ? (
+                    <LazyImage
+                      src={c.image_url}
+                      alt={c.name}
+                      className="h-full w-full origin-center object-cover transition-transform duration-500 ease-out-smooth group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center font-display text-4xl text-primary/30">
+                      {c.name.charAt(0)}
+                    </div>
+                  )}
+                </div>
+                <div className="p-4">
+                  <h3 className="font-semibold text-foreground">{c.name}</h3>
+                  <p className="line-clamp-1 text-xs text-muted-foreground">{c.description}</p>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -303,8 +319,10 @@ function HomePage() {
           </div>
           {featured && featured.length > 0 ? (
             <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {featured.map((p) => (
-                <ProductCard key={p.id} product={p} />
+              {featured.map((p, idx) => (
+                <Reveal key={p.id} index={idx}>
+                  <ProductCard product={p} />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -322,20 +340,22 @@ function HomePage() {
           <p className="mt-2 text-muted-foreground">Kepuasan Anda adalah kebahagiaan kami</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <div key={t.name} className="rounded-2xl border border-border bg-card p-6">
-              <div className="font-display text-5xl leading-none text-primary">"</div>
-              <p className="mt-2 text-sm text-foreground/80">{t.text}</p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 font-semibold text-primary">
-                  {t.name.charAt(0)}
-                </div>
-                <div>
-                  <div className="font-semibold text-foreground">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">Pelanggan</div>
+          {testimonials.map((t, idx) => (
+            <Reveal key={t.name} index={idx}>
+              <div className="h-full rounded-2xl border border-border bg-card p-6 transition-shadow duration-200 hover:shadow-sm">
+                <div className="font-display text-5xl leading-none text-primary">"</div>
+                <p className="mt-2 text-sm text-foreground/80">{t.text}</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 font-semibold text-primary">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-foreground">{t.name}</div>
+                    <div className="text-xs text-muted-foreground">Pelanggan</div>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -367,7 +387,7 @@ function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/produk"
-                className="inline-flex rounded-full bg-background px-6 py-3 text-sm font-semibold text-primary hover:opacity-90"
+                className="press-btn inline-flex rounded-full bg-background px-6 py-3 text-sm font-semibold text-primary hover:opacity-90"
               >
                 Lihat Katalog
               </Link>
@@ -375,7 +395,7 @@ function HomePage() {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex rounded-full border-2 border-background px-6 py-3 text-sm font-semibold text-background hover:bg-background hover:text-primary"
+                className="press-btn inline-flex rounded-full border-2 border-background px-6 py-3 text-sm font-semibold text-background hover:bg-background hover:text-primary"
               >
                 Chat WhatsApp
               </a>
@@ -398,8 +418,8 @@ function HeroAction({
 }) {
   const className =
     variant === "primary"
-      ? "inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition hover:opacity-90"
-      : "inline-flex items-center gap-2 rounded-full border-2 border-white/30 bg-black/10 backdrop-blur-sm px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:border-white hover:bg-white hover:text-black";
+      ? "press-btn inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3 text-sm font-semibold text-accent-foreground shadow-sm hover:opacity-90"
+      : "press-btn inline-flex items-center gap-2 rounded-full border-2 border-white/30 bg-black/10 backdrop-blur-sm px-8 py-3 text-sm font-semibold text-white shadow-sm hover:border-white hover:bg-white hover:text-black";
 
   if (href.startsWith("/")) {
     return (
@@ -419,17 +439,27 @@ function HeroAction({
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background">
+    <div className="overflow-hidden rounded-xl border border-border bg-background transition-colors duration-200 hover:border-primary/30">
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-semibold text-foreground"
+        aria-expanded={open}
+        className="press-btn flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-semibold text-foreground"
       >
         {q}
         <ChevronDown
-          className={`h-5 w-5 shrink-0 text-primary transition ${open ? "rotate-180" : ""}`}
+          className={`h-5 w-5 shrink-0 origin-center text-primary transition-transform duration-250 ease-out-smooth ${open ? "rotate-180" : ""}`}
         />
       </button>
-      {open && <div className="px-5 pb-4 text-sm text-muted-foreground">{a}</div>}
+      <div
+        className={`grid origin-top transition-[grid-template-rows,opacity] duration-250 ease-out-smooth ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-5 pb-4 text-sm text-muted-foreground">{a}</div>
+        </div>
+      </div>
     </div>
   );
 }

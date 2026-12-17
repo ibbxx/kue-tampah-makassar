@@ -43,13 +43,13 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left transition hover:-translate-y-1 hover:shadow-lg focus:outline-none">
+        <button className="press-card group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left hover:-translate-y-1 hover:shadow-lg focus:outline-none">
           <div className="relative aspect-square w-full overflow-hidden bg-muted">
             {product.image_url ? (
               <LazyImage
                 src={product.image_url.split(",")[0]}
                 alt={product.name}
-                className="h-full w-full object-cover transition group-hover:scale-105"
+                className="h-full w-full origin-center object-cover transition-transform duration-500 ease-out-smooth group-hover:scale-[1.04]"
                 loading="lazy"
               />
             ) : (
@@ -82,7 +82,7 @@ export function ProductCard({ product }: { product: Product }) {
                   e.stopPropagation();
                   handleAdd(e);
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-foreground transition hover:opacity-90 cursor-pointer"
+                className="press-icon flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-accent text-accent-foreground hover:opacity-90"
                 aria-label="Tambah ke keranjang"
               >
                 <ShoppingCart className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function ProductCard({ product }: { product: Product }) {
           </Link>
           <button
             onClick={() => handleAdd()}
-            className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-2 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
+            className="press-btn flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-2 text-sm font-semibold text-accent-foreground hover:opacity-90"
           >
             <ShoppingCart className="h-4 w-4" /> Tambah ke Keranjang
           </button>
