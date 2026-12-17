@@ -74,21 +74,6 @@ export type SiteSettings = {
   updated_at: string;
 };
 
-export type Order = {
-  id: string;
-  order_number: string | null;
-  customer_name: string;
-  phone: string;
-  email: string | null;
-  address: string | null;
-  notes: string | null;
-  total: number;
-  status: string;
-  payment_method: string;
-  payment_proof_url: string | null;
-  created_at: string;
-};
-
 export type ContactMessage = {
   id: string;
   name: string;
@@ -96,20 +81,6 @@ export type ContactMessage = {
   phone: string | null;
   message: string;
   is_read: boolean;
-  created_at: string;
-};
-
-export type PaymentMethod = {
-  id: string;
-  name: string;
-  type: "bank_transfer" | "cod" | "ewallet";
-  account_number: string | null;
-  account_name: string | null;
-  bank_name: string | null;
-  icon_url: string | null;
-  is_active: boolean;
-  sort_order: number;
-  instructions: string | null;
   created_at: string;
 };
 

@@ -19,19 +19,15 @@ import { Route as AdminTentangRouteImport } from './routes/admin.tentang'
 import { Route as AdminStokRouteImport } from './routes/admin.stok'
 import { Route as AdminProdukRouteImport } from './routes/admin.produk'
 import { Route as AdminPesanRouteImport } from './routes/admin.pesan'
-import { Route as AdminPembayaranRouteImport } from './routes/admin.pembayaran'
 import { Route as AdminPanduanRouteImport } from './routes/admin.panduan'
-import { Route as AdminOrderRouteImport } from './routes/admin.order'
 import { Route as AdminHeroRouteImport } from './routes/admin.hero'
 import { Route as AdminArtikelRouteImport } from './routes/admin.artikel'
 import { Route as SiteTentangRouteImport } from './routes/_site.tentang'
-import { Route as SiteLacakRouteImport } from './routes/_site.lacak'
 import { Route as SiteKontakRouteImport } from './routes/_site.kontak'
 import { Route as SiteKeranjangRouteImport } from './routes/_site.keranjang'
 import { Route as SiteProdukIndexRouteImport } from './routes/_site.produk.index'
 import { Route as SiteArtikelIndexRouteImport } from './routes/_site.artikel.index'
 import { Route as SiteProdukSlugRouteImport } from './routes/_site.produk.$slug'
-import { Route as SiteOrderIdRouteImport } from './routes/_site.order.$id'
 import { Route as SiteArtikelSlugRouteImport } from './routes/_site.artikel.$slug'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -83,19 +79,9 @@ const AdminPesanRoute = AdminPesanRouteImport.update({
   path: '/pesan',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminPembayaranRoute = AdminPembayaranRouteImport.update({
-  id: '/pembayaran',
-  path: '/pembayaran',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminPanduanRoute = AdminPanduanRouteImport.update({
   id: '/panduan',
   path: '/panduan',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminOrderRoute = AdminOrderRouteImport.update({
-  id: '/order',
-  path: '/order',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminHeroRoute = AdminHeroRouteImport.update({
@@ -111,11 +97,6 @@ const AdminArtikelRoute = AdminArtikelRouteImport.update({
 const SiteTentangRoute = SiteTentangRouteImport.update({
   id: '/tentang',
   path: '/tentang',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteLacakRoute = SiteLacakRouteImport.update({
-  id: '/lacak',
-  path: '/lacak',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteKontakRoute = SiteKontakRouteImport.update({
@@ -143,11 +124,6 @@ const SiteProdukSlugRoute = SiteProdukSlugRouteImport.update({
   path: '/produk/$slug',
   getParentRoute: () => SiteRoute,
 } as any)
-const SiteOrderIdRoute = SiteOrderIdRouteImport.update({
-  id: '/order/$id',
-  path: '/order/$id',
-  getParentRoute: () => SiteRoute,
-} as any)
 const SiteArtikelSlugRoute = SiteArtikelSlugRouteImport.update({
   id: '/artikel/$slug',
   path: '/artikel/$slug',
@@ -161,20 +137,16 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/keranjang': typeof SiteKeranjangRoute
   '/kontak': typeof SiteKontakRoute
-  '/lacak': typeof SiteLacakRoute
   '/tentang': typeof SiteTentangRoute
   '/admin/artikel': typeof AdminArtikelRoute
   '/admin/hero': typeof AdminHeroRoute
-  '/admin/order': typeof AdminOrderRoute
   '/admin/panduan': typeof AdminPanduanRoute
-  '/admin/pembayaran': typeof AdminPembayaranRoute
   '/admin/pesan': typeof AdminPesanRoute
   '/admin/produk': typeof AdminProdukRoute
   '/admin/stok': typeof AdminStokRoute
   '/admin/tentang': typeof AdminTentangRoute
   '/admin/': typeof AdminIndexRoute
   '/artikel/$slug': typeof SiteArtikelSlugRoute
-  '/order/$id': typeof SiteOrderIdRoute
   '/produk/$slug': typeof SiteProdukSlugRoute
   '/artikel/': typeof SiteArtikelIndexRoute
   '/produk/': typeof SiteProdukIndexRoute
@@ -184,13 +156,10 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/keranjang': typeof SiteKeranjangRoute
   '/kontak': typeof SiteKontakRoute
-  '/lacak': typeof SiteLacakRoute
   '/tentang': typeof SiteTentangRoute
   '/admin/artikel': typeof AdminArtikelRoute
   '/admin/hero': typeof AdminHeroRoute
-  '/admin/order': typeof AdminOrderRoute
   '/admin/panduan': typeof AdminPanduanRoute
-  '/admin/pembayaran': typeof AdminPembayaranRoute
   '/admin/pesan': typeof AdminPesanRoute
   '/admin/produk': typeof AdminProdukRoute
   '/admin/stok': typeof AdminStokRoute
@@ -198,7 +167,6 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/admin': typeof AdminIndexRoute
   '/artikel/$slug': typeof SiteArtikelSlugRoute
-  '/order/$id': typeof SiteOrderIdRoute
   '/produk/$slug': typeof SiteProdukSlugRoute
   '/artikel': typeof SiteArtikelIndexRoute
   '/produk': typeof SiteProdukIndexRoute
@@ -211,13 +179,10 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_site/keranjang': typeof SiteKeranjangRoute
   '/_site/kontak': typeof SiteKontakRoute
-  '/_site/lacak': typeof SiteLacakRoute
   '/_site/tentang': typeof SiteTentangRoute
   '/admin/artikel': typeof AdminArtikelRoute
   '/admin/hero': typeof AdminHeroRoute
-  '/admin/order': typeof AdminOrderRoute
   '/admin/panduan': typeof AdminPanduanRoute
-  '/admin/pembayaran': typeof AdminPembayaranRoute
   '/admin/pesan': typeof AdminPesanRoute
   '/admin/produk': typeof AdminProdukRoute
   '/admin/stok': typeof AdminStokRoute
@@ -225,7 +190,6 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/_site/artikel/$slug': typeof SiteArtikelSlugRoute
-  '/_site/order/$id': typeof SiteOrderIdRoute
   '/_site/produk/$slug': typeof SiteProdukSlugRoute
   '/_site/artikel/': typeof SiteArtikelIndexRoute
   '/_site/produk/': typeof SiteProdukIndexRoute
@@ -239,20 +203,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/keranjang'
     | '/kontak'
-    | '/lacak'
     | '/tentang'
     | '/admin/artikel'
     | '/admin/hero'
-    | '/admin/order'
     | '/admin/panduan'
-    | '/admin/pembayaran'
     | '/admin/pesan'
     | '/admin/produk'
     | '/admin/stok'
     | '/admin/tentang'
     | '/admin/'
     | '/artikel/$slug'
-    | '/order/$id'
     | '/produk/$slug'
     | '/artikel/'
     | '/produk/'
@@ -262,13 +222,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/keranjang'
     | '/kontak'
-    | '/lacak'
     | '/tentang'
     | '/admin/artikel'
     | '/admin/hero'
-    | '/admin/order'
     | '/admin/panduan'
-    | '/admin/pembayaran'
     | '/admin/pesan'
     | '/admin/produk'
     | '/admin/stok'
@@ -276,7 +233,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/artikel/$slug'
-    | '/order/$id'
     | '/produk/$slug'
     | '/artikel'
     | '/produk'
@@ -288,13 +244,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_site/keranjang'
     | '/_site/kontak'
-    | '/_site/lacak'
     | '/_site/tentang'
     | '/admin/artikel'
     | '/admin/hero'
-    | '/admin/order'
     | '/admin/panduan'
-    | '/admin/pembayaran'
     | '/admin/pesan'
     | '/admin/produk'
     | '/admin/stok'
@@ -302,7 +255,6 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/admin/'
     | '/_site/artikel/$slug'
-    | '/_site/order/$id'
     | '/_site/produk/$slug'
     | '/_site/artikel/'
     | '/_site/produk/'
@@ -387,25 +339,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPesanRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/pembayaran': {
-      id: '/admin/pembayaran'
-      path: '/pembayaran'
-      fullPath: '/admin/pembayaran'
-      preLoaderRoute: typeof AdminPembayaranRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/panduan': {
       id: '/admin/panduan'
       path: '/panduan'
       fullPath: '/admin/panduan'
       preLoaderRoute: typeof AdminPanduanRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/order': {
-      id: '/admin/order'
-      path: '/order'
-      fullPath: '/admin/order'
-      preLoaderRoute: typeof AdminOrderRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/hero': {
@@ -427,13 +365,6 @@ declare module '@tanstack/react-router' {
       path: '/tentang'
       fullPath: '/tentang'
       preLoaderRoute: typeof SiteTentangRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/lacak': {
-      id: '/_site/lacak'
-      path: '/lacak'
-      fullPath: '/lacak'
-      preLoaderRoute: typeof SiteLacakRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/kontak': {
@@ -471,13 +402,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteProdukSlugRouteImport
       parentRoute: typeof SiteRoute
     }
-    '/_site/order/$id': {
-      id: '/_site/order/$id'
-      path: '/order/$id'
-      fullPath: '/order/$id'
-      preLoaderRoute: typeof SiteOrderIdRouteImport
-      parentRoute: typeof SiteRoute
-    }
     '/_site/artikel/$slug': {
       id: '/_site/artikel/$slug'
       path: '/artikel/$slug'
@@ -491,11 +415,9 @@ declare module '@tanstack/react-router' {
 interface SiteRouteChildren {
   SiteKeranjangRoute: typeof SiteKeranjangRoute
   SiteKontakRoute: typeof SiteKontakRoute
-  SiteLacakRoute: typeof SiteLacakRoute
   SiteTentangRoute: typeof SiteTentangRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteArtikelSlugRoute: typeof SiteArtikelSlugRoute
-  SiteOrderIdRoute: typeof SiteOrderIdRoute
   SiteProdukSlugRoute: typeof SiteProdukSlugRoute
   SiteArtikelIndexRoute: typeof SiteArtikelIndexRoute
   SiteProdukIndexRoute: typeof SiteProdukIndexRoute
@@ -504,11 +426,9 @@ interface SiteRouteChildren {
 const SiteRouteChildren: SiteRouteChildren = {
   SiteKeranjangRoute: SiteKeranjangRoute,
   SiteKontakRoute: SiteKontakRoute,
-  SiteLacakRoute: SiteLacakRoute,
   SiteTentangRoute: SiteTentangRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteArtikelSlugRoute: SiteArtikelSlugRoute,
-  SiteOrderIdRoute: SiteOrderIdRoute,
   SiteProdukSlugRoute: SiteProdukSlugRoute,
   SiteArtikelIndexRoute: SiteArtikelIndexRoute,
   SiteProdukIndexRoute: SiteProdukIndexRoute,
@@ -519,9 +439,7 @@ const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 interface AdminRouteChildren {
   AdminArtikelRoute: typeof AdminArtikelRoute
   AdminHeroRoute: typeof AdminHeroRoute
-  AdminOrderRoute: typeof AdminOrderRoute
   AdminPanduanRoute: typeof AdminPanduanRoute
-  AdminPembayaranRoute: typeof AdminPembayaranRoute
   AdminPesanRoute: typeof AdminPesanRoute
   AdminProdukRoute: typeof AdminProdukRoute
   AdminStokRoute: typeof AdminStokRoute
@@ -532,9 +450,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminArtikelRoute: AdminArtikelRoute,
   AdminHeroRoute: AdminHeroRoute,
-  AdminOrderRoute: AdminOrderRoute,
   AdminPanduanRoute: AdminPanduanRoute,
-  AdminPembayaranRoute: AdminPembayaranRoute,
   AdminPesanRoute: AdminPesanRoute,
   AdminProdukRoute: AdminProdukRoute,
   AdminStokRoute: AdminStokRoute,

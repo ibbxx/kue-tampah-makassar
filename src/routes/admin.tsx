@@ -5,13 +5,11 @@ import {
   Package,
   Boxes,
   Newspaper,
-  ShoppingBag,
   Mail,
   BookOpen,
   LogOut,
   Loader2,
   Image as ImageIcon,
-  CreditCard,
   UserRound,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
@@ -45,8 +43,6 @@ const items: NavItem[] = [
   { to: "/admin/produk", label: "Atur Produk", icon: Package },
   { to: "/admin/stok", label: "Atur Stok", icon: Boxes },
   { to: "/admin/artikel", label: "Atur Artikel", icon: Newspaper },
-  { to: "/admin/order", label: "Order Masuk", icon: ShoppingBag },
-  { to: "/admin/pembayaran", label: "Atur Pembayaran", icon: CreditCard },
   { to: "/admin/pesan", label: "Pesan Kontak", icon: Mail },
   { to: "/admin/tentang", label: "Tentang Kami", icon: UserRound },
   { to: "/admin/panduan", label: "Panduan", icon: BookOpen },
