@@ -6,13 +6,14 @@ import {
   ShoppingCart,
   ChevronRight,
   ImageOff,
-  ShieldCheck,
   Truck,
   Sparkles,
   Package,
+  ArrowLeft,
 } from "lucide-react";
 import { useState } from "react";
-import { supabase, type Product, formatRupiah } from "@/lib/supabase";
+import { supabase, type Product } from "@/lib/supabase";
+import { formatRupiah } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { LazyImage } from "@/components/ui/lazy-image";
@@ -53,8 +54,12 @@ export const Route = createFileRoute("/_site/produk/$slug")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-4 pt-32 pb-20 text-center">
       <h1 className="font-display text-3xl">Produk tidak ditemukan</h1>
-      <Link to="/produk" className="mt-4 inline-block text-primary hover:underline">
-        ← Kembali ke katalog
+      <Link
+        to="/produk"
+        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Kembali ke katalog
       </Link>
     </div>
   ),
@@ -89,8 +94,12 @@ function ProductDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 pt-32 pb-20 text-center">
         <h1 className="font-display text-3xl">Produk tidak ditemukan</h1>
-        <Link to="/produk" className="mt-4 inline-block text-primary hover:underline">
-          ← Kembali ke katalog
+        <Link
+          to="/produk"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali ke katalog
         </Link>
       </div>
     );
@@ -147,15 +156,16 @@ function ProductDetail() {
         <span className="text-foreground">{product.name}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
+      <div className="mt-6 grid gap-8 md:grid-cols-2 lg:gap-12">
         <div className="flex flex-col gap-4">
           <div className="overflow-hidden rounded-2xl border border-border bg-muted">
             <div className="aspect-square">
               {images.length > 0 ? (
                 <LazyImage
+                  key={activeImage}
                   src={images[activeImage]}
                   alt={product.name}
-                  className="h-full w-full object-cover transition-all"
+                  className="animate-in fade-in h-full w-full object-cover duration-300 ease-out-smooth"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-muted-foreground">
@@ -170,7 +180,7 @@ function ProductDetail() {
                 <button
                   key={i}
                   onClick={() => setActiveImage(i)}
-                  className={`relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+                  className={`press-icon relative h-20 w-20 flex-shrink-0 origin-center overflow-hidden rounded-lg border-2 ${
                     activeImage === i
                       ? "border-primary shadow-sm"
                       : "border-transparent opacity-70 hover:opacity-100"
@@ -188,24 +198,26 @@ function ProductDetail() {
         </div>
 
         <div>
-          <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">
+          <h1 className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl">
             {product.name}
           </h1>
-          <p className="mt-2 text-primary">
-            {product.description?.split(".")[0] ?? "Aneka kue tradisional pilihan"}
-          </p>
-          <div className="mt-4 font-display text-3xl font-bold text-primary">
-            {formatRupiah(Number(product.price))}
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <span className="font-sans text-2xl font-bold tracking-tight tabular-nums text-primary md:text-3xl">
+              {formatRupiah(Number(product.price))}
+            </span>
+            <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              {product.stock > 0 ? `Tersedia: ${product.stock} porsi` : "Stok habis"}
+            </span>
           </div>
-          <p className="mt-4 text-sm text-foreground/80">
+          <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-foreground/80 md:text-base">
             {product.description ??
               "Berisi aneka kue tradisional terbaik dengan bahan berkualitas dan cita rasa autentik."}
           </p>
 
-          <ul className="mt-6 space-y-2 text-sm">
+          <ul className="mt-6 space-y-2.5 border-t border-border pt-5 text-sm">
             {["Cocok untuk berbagai acara", "100% Halal", "Fresh & dibuat setiap hari"].map((b) => (
-              <li key={b} className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground">
+              <li key={b} className="flex items-center gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">
                   ✓
                 </span>
                 {b}
@@ -214,35 +226,40 @@ function ProductDetail() {
           </ul>
 
           <div className="mt-6 flex items-center gap-4">
-            <span className="text-sm text-muted-foreground">Jumlah</span>
-            <div className="flex items-center gap-2 rounded-full border border-border">
+            <span className="text-sm font-medium text-muted-foreground">Jumlah</span>
+            <div className="flex items-center gap-2 rounded-full border border-border px-1 py-0.5">
               <button
+                type="button"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                className="press-icon flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                aria-label="Kurangi jumlah"
               >
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="min-w-[2ch] text-center font-semibold">{qty}</span>
+              <span className="min-w-[2.5ch] text-center font-sans text-sm font-semibold tabular-nums">
+                {qty}
+              </span>
               <button
+                type="button"
                 onClick={() => setQty((q) => q + 1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                className="press-icon flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"
+                aria-label="Tambah jumlah"
               >
                 <Plus className="h-4 w-4" />
               </button>
             </div>
-            <span className="text-xs text-muted-foreground">Stok: {product.stock}</span>
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <button
               onClick={handleAdd}
-              className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground hover:opacity-90"
+              className="press-btn flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground hover:opacity-90"
             >
               <ShoppingCart className="h-4 w-4" /> Tambah ke Keranjang
             </button>
             <button
               onClick={handleBuy}
-              className="rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+              className="press-btn rounded-full border-2 border-primary px-6 py-3 font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
             >
               Beli Sekarang
             </button>
@@ -261,7 +278,7 @@ function ProductDetail() {
               <f.icon className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-semibold">{f.title}</div>
+              <div className="font-sans text-sm font-semibold">{f.title}</div>
               <div className="text-xs text-muted-foreground">{f.desc}</div>
             </div>
           </div>

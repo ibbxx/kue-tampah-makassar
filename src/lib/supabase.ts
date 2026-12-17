@@ -84,13 +84,6 @@ export type ContactMessage = {
   created_at: string;
 };
 
-export const formatRupiah = (n: number) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(n);
-
 /** Upload file to a Supabase storage bucket, returns public URL */
 export async function uploadToStorage(
   bucket: string,

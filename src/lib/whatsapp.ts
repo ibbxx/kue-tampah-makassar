@@ -1,6 +1,6 @@
 import type { CartItem } from "@/lib/cart";
 import { SITE_CONFIG } from "@/lib/constants";
-import { formatRupiah } from "@/lib/supabase";
+import { formatRupiah } from "@/lib/format";
 
 export type WhatsAppOrderCustomer = {
   name: string;

@@ -53,10 +53,10 @@ function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-32 pb-12 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-28 pb-12 md:px-8 md:pt-32">
       <div className="text-center">
-        <h1 className="font-display text-4xl font-bold text-primary">Hubungi Kami</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="font-display text-3xl font-bold text-primary md:text-5xl">Hubungi Kami</h1>
+        <p className="mx-auto mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground md:text-base">
           Kami siap membantu kebutuhan kue tampah terbaik untuk Anda.
         </p>
       </div>
@@ -83,7 +83,7 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedBranch("ratulangi")}
-                  className={`text-left block w-full rounded-2xl border p-4 transition-all duration-200 hover:shadow-sm focus:outline-none ${
+                  className={`press-card text-left block w-full rounded-2xl border p-4 hover:shadow-sm focus:outline-none ${
                     selectedBranch === "ratulangi"
                       ? "border-primary bg-primary/5 ring-1 ring-primary"
                       : "border-border bg-card hover:border-primary/40"
@@ -124,7 +124,7 @@ function ContactPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedBranch("perintis")}
-                  className={`text-left block w-full rounded-2xl border p-4 transition-all duration-200 hover:shadow-sm focus:outline-none ${
+                  className={`press-card text-left block w-full rounded-2xl border p-4 hover:shadow-sm focus:outline-none ${
                     selectedBranch === "perintis"
                       ? "border-primary bg-primary/5 ring-1 ring-primary"
                       : "border-border bg-card hover:border-primary/40"
@@ -176,7 +176,7 @@ function ContactPage() {
         </div>
 
         <form onSubmit={submit} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <h2 className="font-display text-xl font-bold">Kirim Pesan</h2>
+          <h2 className="font-display text-2xl font-bold">Kirim Pesan</h2>
           <div className="mt-5 space-y-4">
             <Field
               label="Nama Lengkap"
@@ -197,7 +197,7 @@ function ContactPage() {
           </div>
           <button
             disabled={submitting}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 font-semibold text-primary-foreground transition-all duration-200 hover:opacity-90 hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+            className="press-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 font-semibold text-primary-foreground hover:opacity-90 hover:shadow-md disabled:pointer-events-none disabled:opacity-50"
           >
             <Send className="h-4 w-4" /> {submitting ? "Mengirim..." : "Kirim Pesan"}
           </button>
@@ -205,7 +205,7 @@ function ContactPage() {
             href={SOCIAL_LINKS.whatsapp}
             target="_blank"
             rel="noopener"
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent py-3 font-semibold text-accent transition-all duration-200 hover:bg-accent hover:text-accent-foreground hover:shadow-md active:scale-[0.98]"
+            className="press-btn mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent py-3 font-semibold text-accent hover:bg-accent hover:text-accent-foreground hover:shadow-md"
           >
             <MessageCircle className="h-4 w-4" /> Chat WhatsApp Langsung
           </a>
@@ -232,8 +232,8 @@ function ContactCard({
         <Icon className="h-5 w-5" />
       </div>
       <div>
-        <div className="font-semibold text-foreground">{title}</div>
-        <div className="mt-1 text-sm text-muted-foreground">{text}</div>
+        <div className="font-sans text-sm font-semibold text-foreground">{title}</div>
+        <div className="mt-0.5 text-sm text-muted-foreground">{text}</div>
       </div>
     </div>
   );
