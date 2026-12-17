@@ -12,7 +12,8 @@ import {
   Package,
 } from "lucide-react";
 import { useState } from "react";
-import { supabase, type Product, formatRupiah } from "@/lib/supabase";
+import { supabase, type Product } from "@/lib/supabase";
+import { formatRupiah } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { LazyImage } from "@/components/ui/lazy-image";

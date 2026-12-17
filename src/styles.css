@@ -298,3 +298,12 @@
     transform: none !important;
   }
 }
+
+/* Without JavaScript the IntersectionObserver in <Reveal> never runs, so keep content visible. */
+@media (scripting: none) {
+  .kt-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

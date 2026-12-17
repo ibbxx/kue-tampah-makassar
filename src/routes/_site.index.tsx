@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { supabase, type Product, type Category, type HomepageHero } from "@/lib/supabase";
 import { ProductCard } from "@/components/site/ProductCard";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 import { LazyImage } from "@/components/ui/lazy-image";
 import { Reveal } from "@/components/ui/reveal";
@@ -128,7 +128,10 @@ function HomePage() {
   const heroImages = hero.image_url ? hero.image_url.split(",").filter(Boolean) : [];
   const [currentHeroImage, setCurrentHeroImage] = useState(0);
 
-  const nextSlide = () => setCurrentHeroImage((prev) => (prev + 1) % heroImages.length);
+  const nextSlide = useCallback(
+    () => setCurrentHeroImage((prev) => (prev + 1) % heroImages.length),
+    [heroImages.length],
+  );
   const prevSlide = () =>
     setCurrentHeroImage((prev) => (prev - 1 + heroImages.length) % heroImages.length);
 
@@ -137,7 +140,7 @@ function HomePage() {
       const interval = setInterval(nextSlide, 5000);
       return () => clearInterval(interval);
     }
-  }, [heroImages.length]);
+  }, [heroImages.length, nextSlide]);
 
   return (
     <div>
@@ -203,7 +206,7 @@ function HomePage() {
                 <button
                   key={i}
                   onClick={() => setCurrentHeroImage(i)}
-                  className={`press-icon h-2 origin-center rounded-full transition-all duration-300 ease-out-expo ${i === currentHeroImage ? "w-8 bg-primary" : "w-2 bg-white/50 hover:bg-white/80"}`}
+                  className={`h-2 origin-center rounded-full transition-all duration-300 ease-out-expo ${i === currentHeroImage ? "w-8 bg-primary" : "w-2 bg-white/50 hover:bg-white/80"}`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
               ))}
@@ -271,7 +274,7 @@ function HomePage() {
         <h2 className="font-display text-2xl font-bold text-primary">Kategori Populer</h2>
         <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
           {(categories ?? []).slice(0, 4).map((c, idx) => (
-            <Reveal key={c.id} index={idx}>
+            <Reveal key={c.id} index={idx} className="h-full">
               <Link
                 to="/produk"
                 search={{ kategori: c.slug }}
@@ -341,7 +344,7 @@ function HomePage() {
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, idx) => (
-            <Reveal key={t.name} index={idx}>
+            <Reveal key={t.name} index={idx} className="h-full">
               <div className="h-full rounded-2xl border border-border bg-card p-6 transition-shadow duration-200 hover:shadow-sm">
                 <div className="font-display text-5xl leading-none text-primary">"</div>
                 <p className="mt-2 text-sm text-foreground/80">{t.text}</p>

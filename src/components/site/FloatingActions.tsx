@@ -23,7 +23,7 @@ export function FloatingActions() {
       {/* Scroll to Top */}
       <button
         onClick={scrollToTop}
-        className={`press-icon origin-bottom-right flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-lg transition-all duration-300 ease-out-expo hover:scale-105 hover:bg-foreground/90 ${
+        className={`origin-bottom-right flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-lg transition-all duration-300 ease-out-expo hover:scale-105 hover:bg-foreground/90 active:scale-90 ${
           showScrollTop
             ? "scale-100 translate-y-0 opacity-100"
             : "pointer-events-none scale-75 translate-y-3 opacity-0"
@@ -38,7 +38,7 @@ export function FloatingActions() {
         href={SOCIAL_LINKS.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className="press-icon origin-center flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-200 ease-out-smooth hover:scale-105 hover:bg-[#20b858]"
+        className="origin-center flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-all duration-200 ease-out-smooth hover:scale-105 hover:bg-[#20b858] active:scale-95"
         aria-label="Chat via WhatsApp"
       >
         <svg viewBox="0 0 448 512" fill="currentColor" className="h-7 w-7">

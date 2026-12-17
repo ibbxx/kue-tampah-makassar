@@ -30,18 +30,36 @@ export function Reveal({
       return;
     }
 
-    const observer = new IntersectionObserver(
+    let revealed = false;
+    let observer: IntersectionObserver | null = null;
+
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      setVisible(true);
+      observer?.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+
+    // Catch elements skipped by an instant scroll jump (e.g. restored scroll position): they can
+    // move from below the viewport to above it without the observer ever reporting an intersection.
+    const onScroll = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 24) reveal();
+    };
+
+    observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        if (entries.some((entry) => entry.isIntersecting)) reveal();
       },
       { threshold: 0.06, rootMargin: "0px 0px -24px 0px" },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

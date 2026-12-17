@@ -103,7 +103,7 @@ function AboutPage() {
           { icon: Users, t: "Custom Isi", d: "Sesuaikan paket dengan tamu Anda." },
           { icon: Award, t: "Terpercaya", d: "Dipercaya ribuan pelanggan puas." },
         ].map((v, idx) => (
-          <Reveal key={v.t} index={idx}>
+          <Reveal key={v.t} index={idx} className="h-full">
             <div className="h-full rounded-2xl border border-border bg-card p-5 text-center transition-shadow duration-200 ease-out-smooth hover:shadow-sm">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <v.icon className="h-6 w-6" />

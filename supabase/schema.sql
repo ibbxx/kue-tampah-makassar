@@ -47,27 +47,6 @@ create table if not exists public.articles (
   created_at timestamptz default now()
 );
 
-create table if not exists public.orders (
-  id uuid primary key default gen_random_uuid(),
-  customer_name text not null,
-  phone text not null,
-  address text,
-  notes text,
-  total numeric(12,2) not null default 0,
-  status text not null default 'pending',
-  created_at timestamptz default now()
-);
-
-create table if not exists public.order_items (
-  id uuid primary key default gen_random_uuid(),
-  order_id uuid references public.orders(id) on delete cascade not null,
-  product_id uuid references public.products(id) on delete set null,
-  name text not null,
-  price numeric(12,2) not null,
-  qty integer not null,
-  subtotal numeric(12,2) not null
-);
-
 create table if not exists public.contact_messages (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -136,8 +115,6 @@ grant execute on function private.has_role(uuid, public.app_role) to anon, authe
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.articles enable row level security;
-alter table public.orders enable row level security;
-alter table public.order_items enable row level security;
 alter table public.contact_messages enable row level security;
 alter table public.homepage_hero enable row level security;
 alter table public.user_roles enable row level security;
@@ -165,27 +142,6 @@ drop policy if exists "articles_admin_all" on public.articles;
 create policy "articles_admin_all" on public.articles for all
   using (private.has_role(auth.uid(), 'admin'))
   with check (private.has_role(auth.uid(), 'admin'));
-
--- orders: public INSERT (anonymous checkout), admin SELECT/UPDATE
-drop policy if exists "orders_insert_any" on public.orders;
-create policy "orders_insert_any" on public.orders for insert with check (
-  customer_name is not null and length(trim(customer_name)) > 0 and
-  phone is not null and length(trim(phone)) > 0
-);
-drop policy if exists "orders_admin_select" on public.orders;
-create policy "orders_admin_select" on public.orders for select using (private.has_role(auth.uid(), 'admin'));
-drop policy if exists "orders_admin_update" on public.orders;
-create policy "orders_admin_update" on public.orders for update using (private.has_role(auth.uid(), 'admin'));
-drop policy if exists "orders_admin_delete" on public.orders;
-create policy "orders_admin_delete" on public.orders for delete using (private.has_role(auth.uid(), 'admin'));
-
--- order_items: same pattern
-drop policy if exists "order_items_insert_any" on public.order_items;
-create policy "order_items_insert_any" on public.order_items for insert with check (
-  qty > 0 and price >= 0
-);
-drop policy if exists "order_items_admin_select" on public.order_items;
-create policy "order_items_admin_select" on public.order_items for select using (private.has_role(auth.uid(), 'admin'));
 
 -- contact_messages: public INSERT, admin read/update
 drop policy if exists "contact_insert_any" on public.contact_messages;

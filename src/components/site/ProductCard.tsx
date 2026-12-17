@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart, ImageOff, ExternalLink } from "lucide-react";
-import { type Product, formatRupiah } from "@/lib/supabase";
+import { type Product } from "@/lib/supabase";
+import { formatRupiah } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

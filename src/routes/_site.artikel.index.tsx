@@ -42,7 +42,7 @@ function ArticlesPage() {
       {articles && articles.length > 0 ? (
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {articles.map((a, idx) => (
-            <Reveal key={a.id} index={idx}>
+            <Reveal key={a.id} index={idx} className="h-full">
               <Link
                 to="/artikel/$slug"
                 params={{ slug: a.slug }}
